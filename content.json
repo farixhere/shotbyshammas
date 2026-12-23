@@ -1,11 +1,9 @@
 {
-  "instagram": "shotbyshammas",
-  "email": "shaammmaaass@gmail.com",
   "reels": [
     {
       "title": "Reel 01",
       "url": "https://www.instagram.com/reel/DgaNoYjyFIo/",
-      "cover": ""
+      "cover": "media/e8539120-d00c-442c-bc35-2822f87f9c1a.jpg"
     },
     {
       "title": "Reel 02",
@@ -29,6 +27,8 @@
     }
   ],
   "photos": [],
+  "instagram": "shotbyshammas",
+  "email": "shaammmaaass@gmail.com",
   "heroKicker": "VIDEO • PORTRAITS • PHOTOGRAPHY",
   "heroLine1": "Stories in motion.",
   "heroLine2": "Faces in light.",
