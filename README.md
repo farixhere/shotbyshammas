@@ -23,4 +23,4 @@ Needs an Instagram **professional** (Business or Creator) account and hosting on
 Long-lived tokens expire after 60 days, so renew it and update the variable. Without a token the site uses `content.json`.
 
 ## Files
-`index.html` layout · `styles.css` look · `app.js` timeline, light table, contact, studio · `camera.js` 3D camera · `api/reels.js` Instagram feed
+`index.html` the site · `content.json` reels, photos, Instagram handle · `api/reels.js` Instagram feed

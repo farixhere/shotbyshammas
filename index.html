@@ -3,82 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>shotbyshammas — video editor and photographer</title>
-<meta name="description" content="Reels, portraits and edits by Shammas.">
-<link rel="icon" href="assets/face.jpg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<title>shotbyshammas — Portfolio</title>
+<meta name="claude:search" content="The shotbyshammas portfolio website, with a real-time 3D camera. It has one section for video work and one for portrait photography, each opening in a viewer, plus a contact section. Dark, cinematic design.">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--ink:#f4f2ee;--mut:#a6a29b;--gold:#d9bd92;--cream:#eee4d6;--sans:Inter,system-ui,sans-serif;--name:Antonio,'Arial Narrow',Impact,sans-serif;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<style>
+#stage{position:fixed;inset:0;height:100lvh;z-index:0;background:radial-gradient(ellipse 34% 40% at var(--gx,56%) 26%,#3a3a3e 0,#151517 45%,transparent 100%),linear-gradient(#050506 60%,#141416 82%,#050506)}
+#gl{width:100%;height:100%;display:block;transition:opacity .4s}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#050506e0,#05050600 42%)}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:28px 5vw}
+.logo{display:flex;align-items:center;gap:16px;letter-spacing:.38em;font-weight:500;font-size:14px}
+.logo svg{width:32px;height:32px}
+nav{display:flex;align-items:center;gap:34px;font-size:12px;font-weight:600;letter-spacing:.06em}
+nav a:hover{color:var(--gold)}
+#menuBtn{width:34px;height:34px;border:1px solid #fff9;border-radius:50%;font-size:16px}
+#menu{position:fixed;inset:0;z-index:4;background:#060607f5;display:none;flex-direction:column;justify-content:center;align-items:center;gap:28px;font:500 36px var(--serif)}
+#menu.open{display:flex}
+</style>
+<div id="load"><span>SHOTBYSHAMMAS</span><i></i></div><div id="grain"></div>
+<div id="stage"><canvas id="gl" aria-label="3D camera with a 50mm lens"></canvas><div id="shade"></div></div>
 <header>
-  <a class="logo" href="#home" aria-label="shotbyshammas, back to top">
-    <span class="face"><img src="assets/face.jpg" alt="" width="54" height="54"></span>
-    <span class="word">shotby<b>Shammas</b></span>
-  </a>
-  <nav aria-label="Main"><a href="#videos">Videos</a><a href="#photos">Photos</a><a href="#contact">Say hi</a></nav>
+<a class="logo" href="#home" aria-label="shotbyshammas home"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#f4f2ee"/><g stroke="#070708" stroke-width="2" fill="none"><path d="M12 10 29 10M20 9 29 23M24 16 15 31M20 22H3M12 23 3 9M8 16 17 1"/></g><circle cx="16" cy="16" r="5" fill="#070708"/></svg><span>SHOTBYSHAMMAS</span></a>
+<nav><a href="#videos">VIDEOS</a><a href="#photos">PHOTOS</a><a href="#contact">CONTACT</a><button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button></nav>
 </header>
+<div id="menu"><a href="#videos">Videos</a><a href="#photos">Photos</a><a href="#contact">Contact</a></div>
 
+<style>
+main{position:relative;z-index:1}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 8vw 90px;position:relative}
+.kick{font-size:11px;letter-spacing:.42em;color:var(--mut);margin-bottom:22px}
+h1{font:600 clamp(48px,6.4vw,112px)/.98 var(--sans);letter-spacing:-.025em}
+h1 em,h2 em{font-family:var(--serif);font-weight:500;color:var(--gold)}
+.sub{margin:28px 0 34px;color:#d8d5cf;font-size:clamp(15px,1.3vw,20px);font-weight:300}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid #fff8;border-radius:99px;padding:11px 24px;font-size:13px;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--cream);border-color:var(--cream);color:#111}
+.hint{position:absolute;right:6vw;top:44%;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-align:center}
+.mouse{width:20px;height:32px;border:1.5px solid;border-radius:12px;position:relative}
+.mouse::after{content:'';position:absolute;left:8px;top:6px;width:2px;height:7px;background:currentColor;animation:wh 1.8s infinite}
+@keyframes wh{to{transform:translateY(10px);opacity:0}}
+.down{display:none}
+#count{position:fixed;left:8vw;bottom:28px;z-index:3;display:flex;align-items:center;gap:20px;font-size:11px;color:var(--mut)}
+#count b{color:var(--ink)}
+#bar{width:106px;height:2px;background:#fff3}#bar i{display:block;height:100%;width:25%;background:#fff;transition:width .3s}
+</style>
 <main>
 <section id="home">
-  <div class="stage">
-  <h1><span>SHAMMAS</span></h1>
-  <canvas id="cam" role="img" aria-label="3D camera. Drag to turn it."></canvas>
-  <div class="hero-foot">
-    <p>I cut videos and shoot faces.<br>Drag the camera. Scroll to take the lens apart.</p>
-    <button id="snap" class="pill">Take a shot</button>
-  </div>
-  </div>
-  <div id="flash"></div>
+<p class="kick">VIDEO • PORTRAITS • PHOTOGRAPHY</p>
+<h1 class="name"><small>shotby</small>SHAMMAS</h1>
+<p class="sub">Stories in motion. <br class="mb">Faces in light.</p>
+<div class="btns"><a class="btn" href="#videos">▷&ensp;Video Works</a><a class="btn fill" href="#photos">Portraits →</a></div>
+<div class="hint"><span class="mouse"></span><span class="long">SCROLL TO<br>FOCUS</span><span>↓</span></div>
+<a class="down" href="#videos" aria-label="Scroll to videos">↓</a>
 </section>
 
-<section id="videos">
-  <div class="pin">
-    <div class="bar"><h2>The timeline</h2><output id="tc">00:00:00:00</output></div>
-    <div class="track" id="track"></div>
-    <div class="ruler" id="ruler"><i id="head"></i></div>
-  </div>
-</section>
-
-<section id="photos">
-  <div class="bar"><h2>The light table</h2><button id="shuffle" class="pill">Toss them again</button></div>
-  <p class="lead">Drag the prints around. Tap one to hold it up.</p>
-  <div id="table"></div>
-</section>
-
-<section id="contact">
-  <div class="poster"><img src="assets/dp.jpg" alt="Shammas taking a selfie in front of his name" width="1000" height="1000" loading="lazy"></div>
-  <div class="brief">
-    <h2>Got something worth filming?</h2>
-    <p>Pick what you need. The message writes itself.</p>
-    <fieldset id="what"><legend>I need</legend>
-      <label><input type="checkbox" value="a reel edit"><span>Reel edit</span></label>
-      <label><input type="checkbox" value="an event video"><span>Event video</span></label>
-      <label><input type="checkbox" value="portraits"><span>Portraits</span></label>
-      <label><input type="checkbox" value="motion graphics"><span>Motion graphics</span></label>
-    </fieldset>
-    <label class="field">My name<input id="who" autocomplete="name"></label>
-    <label class="field">About the project<textarea id="about" rows="3" placeholder="Date, place, the vibe you want"></textarea></label>
-    <a class="channel" id="mail"><b>Email</b><span></span></a>
-    <a class="channel" id="insta" target="_blank" rel="noopener"><b>Instagram</b><span></span></a>
-  </div>
-  <footer>© 2026 shotbyshammas</footer>
-</section>
+<style>
+.panel{max-width:460px}
+h2{font:500 clamp(36px,4.2vw,64px)/1.08 var(--serif);margin-bottom:22px}
+.panel p{color:#cbc7c0;font-weight:300}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.tile{aspect-ratio:4/3;border-radius:12px;border:1px solid #fff2;display:flex;align-items:flex-end;padding:12px;font-size:13px;transition:transform .3s}
+.tile:hover{transform:scale(1.04)}
+.rows{margin-top:28px;border-top:1px solid #fff2}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #fff2}
+.rows span{color:var(--mut);font-size:13px;text-align:right}
+.note{font-size:11px;color:var(--mut)!important;margin-top:14px}
+#contact{align-items:center;text-align:center;justify-content:flex-end}
+</style>
+<section id="videos"><div class="panel wide"><p class="kick">PART 01 · VIDEOS</p><h2>Moments that <em>move.</em></h2><div class="vgrid" id="vgrid"></div><p class="note">Tap a reel to watch it on Instagram.</p></div></section>
+<section id="photos"><div class="panel wide"><p class="kick">PART 02 · PHOTOGRAPHS</p><h2>Faces, <em>framed.</em></h2><div class="pgrid" id="pgrid"></div><p class="note">Hover or tap a print to pick it up.</p></div></section>
+<section id="contact"><figure class="me"><img src="dp.jpg" alt="Shammas, shotbyshammas profile picture" width="1000" height="1000"></figure><div class="say"><p class="kick">CONTACT</p><h2>Let's create <em>together.</em></h2><p class="lead">Video edits, reels and portraits. Tell me the date, the place and the mood you want.</p>
+<div class="reach">
+<a href="mailto:shaammmaaass@gmail.com?subject=Project%20enquiry"><b>Email</b><span>shaammmaaass@gmail.com</span></a>
+<a id="insta" href="https://www.instagram.com/shotbyshammas/" target="_blank" rel="noopener"><b>Instagram</b><span>@shotbyshammas</span></a>
+</div>
+<footer>© 2026 shotbyshammas</footer></div></section>
 </main>
+<div id="count"><b id="num">01</b>/ 04<div id="bar"><i></i></div></div>
 
-<dialog id="view" aria-label="Photo"><img alt=""><p></p><form method="dialog"><button class="pill">Close</button></form></dialog>
+<style>
+dialog{margin:auto;width:min(880px,92vw);background:#000;border:1px solid #fff3;border-radius:16px;color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#000d}
+dialog canvas{display:block;width:100%;aspect-ratio:16/9}
+dialog div{display:flex;justify-content:space-between;padding:12px 18px;font-size:13px;gap:12px}
+.mb{display:none}
+/* tablet */
+@media (max-width:1100px){
+ nav a{display:none}
+ h1{font:500 clamp(44px,7vw,76px)/1 var(--serif);letter-spacing:0}
+ #home .kick,#home .fill,#count,.hint .long{display:none}
+ #home .btn{border:0;padding-left:0}
+ #home{padding-left:6vw}
+ .hint{letter-spacing:0;right:4vw}.hint::after{content:none}
+}
+/* mobile */
+@media (max-width:700px){
+ header{padding:22px 24px}.logo{gap:10px;letter-spacing:.18em;font-size:11px}
+ #menuBtn{border:0;font-size:22px}
+ #shade{background:radial-gradient(circle at 50% 48%,#000a 0,#0003 40%,transparent 70%)}
+ section{padding:100px 24px 60px;align-items:stretch!important}
+ #home{align-items:center!important;text-align:center;padding-top:80px}
+ #home h1{font-size:clamp(40px,12vw,60px);text-shadow:0 2px 24px #000}
+ .sub{text-shadow:0 1px 12px #000}.mb{display:inline}
+ #home .btns,.hint{display:none}
+ .down{display:grid;place-items:center;position:absolute;bottom:34px;left:50%;margin-left:-20px;width:40px;height:40px;border:1px solid #fff9;border-radius:50%}
+ #contact{align-items:center!important}
+}
+</style>
+<style>
+/* premium layer */
+#load{position:fixed;inset:0;z-index:20;background:#050506;display:grid;place-content:center;justify-items:center;gap:18px;letter-spacing:.6em;font-size:12px;transition:opacity .7s,visibility .7s}
+#load i{width:150px;height:1px;background:var(--gold);animation:ld .9s ease both;transform-origin:left}
+@keyframes ld{from{transform:scaleX(0)}}
+#load.done{opacity:0;visibility:hidden}
+#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.kick{display:flex;align-items:center;gap:14px}
+section:not(#home) .kick::before{content:'';width:34px;height:1px;background:var(--gold)}
+#contact .kick{justify-content:center}
+.btn{letter-spacing:.04em;min-height:46px}.btn.fill:hover{box-shadow:0 10px 34px #d9bd9255}
+nav a{position:relative}nav a::after{content:'';position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:width .3s}nav a:hover::after{width:100%}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#specialties{align-items:flex-end}
+.spec{list-style:none;counter-reset:s}
+.spec li{counter-increment:s;position:relative;padding:18px 0 18px 52px;border-top:1px solid #fff2}
+.spec li::before{content:'0' counter(s);position:absolute;left:0;top:18px;font:italic 500 18px var(--serif);color:var(--gold)}
+.spec h3{font:500 21px var(--serif)}.spec p{font-size:14px}
+.tile{box-shadow:0 16px 40px #0008}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px;font-size:12px;color:var(--mut)}
+.steps b{display:block;color:var(--gold);font:500 17px var(--serif)}
+#contact .btn+.btn{margin-top:14px}
+#about{padding-bottom:110px}.rows div{padding:12px 0}
+footer{margin-top:44px;font-size:11px;letter-spacing:.18em;color:var(--mut)}
+.rv{opacity:0;translate:0 22px;transition:opacity .8s,translate .8s}.rv.in{opacity:1;translate:0 0}
+@media (max-width:700px){#specialties{justify-content:flex-start;padding-top:42svh}.steps{grid-template-columns:1fr 1fr}#count{display:none}}
+@media (min-width:701px) and (max-width:1100px){#specialties .panel{max-width:52vw}#work .panel,#about .panel{max-width:50vw}}
+.panel.wide{max-width:560px;width:100%}
+#videos{align-items:flex-end}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{position:relative;overflow:hidden;border:1px solid #fff2;border-radius:12px;aspect-ratio:16/10;text-align:left;box-shadow:0 16px 40px #0008;transition:transform .3s,border-color .3s}
+.pgrid .card{aspect-ratio:3/4}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card span{position:absolute;left:12px;right:8px;bottom:8px;font-size:13px;text-shadow:0 1px 6px #000}
+.vgrid .card::after{content:'▶';position:absolute;top:50%;left:50%;translate:-50% -50%;width:42px;height:42px;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#0005}
+#view{display:grid;place-items:center;min-height:240px;text-align:center;padding:12px}
+#view img,#view video{max-width:100%;max-height:74vh;display:block}
+@media (min-width:701px) and (max-width:1100px){#videos .panel,#photos .panel{max-width:56vw}}
+@media (max-width:700px){#videos{justify-content:flex-start;padding-top:36svh}#home h1{font-size:clamp(38px,11vw,56px)}}
+@media (max-height:760px) and (min-width:701px){section:not(#home){padding-top:90px;padding-bottom:70px}section h2{margin-bottom:14px;font-size:44px}.pgrid .card{aspect-ratio:9/10}}
+h1.name{font:700 clamp(72px,10.5vw,176px)/.9 var(--name);letter-spacing:.005em}
+h1.name small{display:block;font-size:.34em;letter-spacing:0;color:var(--gold);line-height:1.2}
+.logo span,#load span{font-family:var(--name);font-size:1.3em;letter-spacing:.2em}
+.vgrid{grid-template-columns:repeat(3,1fr)}.vgrid .card{aspect-ratio:4/5;display:block}
+#contact{flex-direction:row;align-items:center;justify-content:center;gap:6vw;text-align:center}
+.me{width:min(400px,34vw,62vh);flex:none}.me img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #fff3;box-shadow:0 30px 80px #000c}
+.say{display:flex;flex-direction:column;align-items:center}
+#contact h2{font-size:clamp(34px,3.6vw,56px)}
+@media (max-width:700px){h1.name,#home h1.name{font:700 clamp(58px,19vw,96px)/.95 var(--name)}#contact{flex-direction:column;gap:26px}.me{width:min(290px,76vw)}.logo span{font-size:15px}}
+</style>
+<aside id="studio" hidden aria-label="Studio"><p>Studio. Changes publish only after you replace content.json in the repo.</p>
+<form id="addReel"><input id="reelUrl" type="url" required placeholder="Instagram reel link"><button class="btn">Add reel</button></form><ul id="covers"></ul>
+<label class="btn">Add photos<input id="addPhoto" type="file" accept="image/*" multiple hidden></label> <button class="btn fill" id="save">Download content.json</button></aside>
+<dialog id="dlg" aria-label="Viewer"><div id="view"></div><div><span id="cap"></span><button id="close">Close ✕</button></div></dialog>
 
-<aside id="studio" hidden aria-label="Studio">
-  <h3>Studio</h3>
-  <p>Changes show here right away. To publish, download <code>content.json</code> and replace the one in the repo.</p>
-  <form id="addReel"><input id="reelUrl" type="url" required placeholder="Paste an Instagram reel link"><button class="pill">Add reel</button></form>
-  <ul id="covers"></ul>
-  <label class="pill">Add photos<input id="addPhoto" type="file" accept="image/*" multiple hidden></label>
-  <button id="save" class="pill solid">Download content.json</button>
-</aside>
-
-<script type="module" src="app.js"></script>
-<script type="module" src="camera.js"></script>
+<style>
+#home{touch-action:pan-y;cursor:grab;user-select:none}
+/* reels as a strip of film */
+.vgrid{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;background:#111013;border-radius:12px;padding:0 6px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.vgrid .card{flex:0 0 38%;margin:22px 4px;border-radius:4px;scroll-snap-align:start;box-shadow:none;overflow:visible}
+.vgrid .card img{border-radius:4px}
+.vgrid .card::before{content:'';position:absolute;left:-4px;right:-4px;top:-16px;bottom:-16px;pointer-events:none;background:repeating-linear-gradient(90deg,#eee4d655 0 8px,#0000 8px 18px) top/100% 8px no-repeat,repeating-linear-gradient(90deg,#eee4d655 0 8px,#0000 8px 18px) bottom/100% 8px no-repeat}
+.vgrid .card:hover{transform:none}
+/* photos as a fanned hand of prints */
+.pgrid{display:flex;overflow-x:auto;padding:26px 8px 30px 42px}
+.pgrid .card{flex:0 0 34%;margin-left:-34px;border:6px solid var(--cream);border-radius:4px;rotate:var(--r);transition:translate .35s,rotate .35s,scale .35s}
+.pgrid .card:hover,.pgrid .card:focus-visible{rotate:0deg;translate:0 -14px;scale:1.08;z-index:2;transform:none}
+.lead{color:#cbc7c0;font-weight:300;max-width:36ch;margin-bottom:20px}
+.reach{width:100%;min-width:min(380px,80vw);border-top:1px solid #fff2}
+.reach a{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:18px 4px;border-bottom:1px solid #fff2;transition:padding .3s,color .3s}
+.reach a:hover{padding-inline:16px;color:var(--gold)}
+.reach b{font:500 26px var(--serif)}.reach span{font-size:13px;overflow-wrap:anywhere}
+#studio{position:fixed;right:12px;bottom:12px;z-index:10;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#0d0d0f;border:1px solid var(--gold);border-radius:14px;padding:16px;font-size:13px}
+#studio[hidden]{display:none}#studio input[type=url]{width:100%;margin:10px 0 8px;padding:8px;font:inherit;color:inherit;background:none;border:1px solid #fff4;border-radius:8px}
+#studio ul{list-style:none;margin:10px 0}#studio li{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+@media (max-width:700px){.vgrid .card{flex-basis:46%}.pgrid .card{flex-basis:42%}}
+</style>
+<script>
+const $=s=>document.querySelector(s),cv=$('#gl'),gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const meshes=[];
+/* ---------- geometry ---------- */
+function mesh(P,N,I,o){const m={n:I.length,col:[.03,.03,.033],rough:.45,metal:.3,type:0,ex:0,...o};
+ const buf=(t,d)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};
+ m.p=buf(gl.ARRAY_BUFFER,new Float32Array(P));m.q=buf(gl.ARRAY_BUFFER,new Float32Array(N));m.i=buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I));meshes.push(m)}
+// surface of revolution around z; each profile segment gets its own normals for crisp edges
+function lathe(pr,o,{seg=128,ridge=0,at=[0,0,0],axis='z'}={}){const P=[],N=[],I=[];
+ for(let k=0;k<pr.length-1;k++){const [r0,z0]=pr[k],[r1,z1]=pr[k+1];let nr=z1-z0,nz=r0-r1;const l=Math.hypot(nr,nz)||1;nr/=l;nz/=l;const base=P.length/3;
+  for(let j=0;j<=seg;j++){const a=j/seg*Math.PI*2,c=Math.cos(a),s=Math.sin(a),bump=ridge&&Math.abs(nz)<.5?(j%2?ridge:0):0,tw=bump?(j%4<2?1:-1)*.5:0;
+   for(const [r,z] of [[r0,z0],[r1,z1]]){const R=r+bump;let p=[c*R,s*R,z],n=[c*nr-s*tw,s*nr+c*tw,nz];
+    if(axis==='y'){p=[p[0],p[2],-p[1]];n=[n[0],n[2],-n[1]]}
+    P.push(p[0]+at[0],p[1]+at[1],p[2]+at[2]);N.push(...n)}}
+  for(let j=0;j<seg;j++){const a=base+j*2;I.push(a,a+2,a+1,a+1,a+2,a+3)}}
+ mesh(P,N,I,o)}
+// rounded box; taper narrows the top
+function box([cx,cy,cz],[w,h,d],r,o,taper=0){const h3=[w/2,h/2,d/2],P=[],N=[],I=[];
+ const line=e=>{const a=[];for(let i=0;i<=5;i++)a.push(-e+r*i/5);for(let i=0;i<=5;i++)a.push(e-r+r*i/5);return a};
+ for(let ax=0;ax<3;ax++)for(const sg of[-1,1]){const u=(ax+1)%3,v=(ax+2)%3,U=line(h3[u]),V=line(h3[v]),base=P.length/3;
+  for(const a of U)for(const b of V){const p=[];p[ax]=sg*h3[ax];p[u]=a;p[v]=b;const c=p.map((x,i)=>Math.max(-h3[i]+r,Math.min(h3[i]-r,x)));let n=p.map((x,i)=>x-c[i]);const l=Math.hypot(...n)||1;n=n.map(x=>x/l);
+   const q=c.map((x,i)=>x+n[i]*r),k=1-taper*(q[1]/h+.5);P.push(q[0]*k+cx,q[1]+cy,q[2]+cz);N.push(...n)}
+  const nv=V.length;for(let i=0;i<U.length-1;i++)for(let j=0;j<nv-1;j++){const a=base+i*nv+j;sg>0?I.push(a,a+nv,a+1,a+1,a+nv,a+nv+1):I.push(a,a+1,a+nv,a+1,a+nv+1,a+nv)}}
+ mesh(P,N,I,o)}
+const body={col:[.022,.022,.025],rough:.62,metal:.15},leather={col:[.012,.012,.013],rough:.85,metal:0},alu={col:[.16,.155,.15],rough:.3,metal:.9},black={col:[.018,.018,.02],rough:.34,metal:.5};
+// camera body
+box([.25,-.12,-2.25],[4.5,2.25,.95],.2,body);
+box([.25,-.3,-2.22],[4.54,1.55,.97],.12,leather);
+box([2.0,-.14,-1.8],[.9,2.15,.9],.3,leather);
+box([0,1.25,-2.25],[1.75,.65,.9],.12,body,.42);
+box([0,1.63,-2.25],[.75,.14,.65],.04,black);
+box([0,1.72,-2.25],[.5,.05,.55],.02,alu);
+lathe([[0,0],[.42,0],[.42,.08]],black,{axis:'y',at:[1.45,1,-2.2]});
+lathe([[.42,.08],[.42,.28]],black,{axis:'y',at:[1.45,1,-2.2],ridge:.018,seg:160});
+lathe([[.42,.28],[.38,.31],[0,.31]],alu,{axis:'y',at:[1.45,1,-2.2]});
+lathe([[.3,0],[.3,.2],[.26,.23],[0,.23]],black,{axis:'y',at:[-1.35,1,-2.25]});
+lathe([[.17,0],[.17,.16],[.12,.19],[0,.19]],alu,{axis:'y',at:[2.05,.92,-1.65]});
+for(const x of[-2.05,2.55])box([x,.65,-2.2],[.14,.34,.2],.05,alu);
+// lens
+lathe([[1.2,-1.85],[1.2,-1.6],[1.06,-1.52],[1.0,-1.5],[1.0,-1.2],[.95,-1.16],[.95,-1.02],[1.02,-.98]],{...black,ex:0});
+lathe([[1.03,-.98],[1.03,-.42]],leather,{ex:0.55,ridge:.022,seg:256});
+lathe([[1.02,-.42],[.97,-.38],[.97,-.3],[1.01,-.27],[1.01,.02]],{...black,ex:0.9});
+lathe([[1.01,.02],[.985,.08],[.95,.09]],{...alu,ex:1.35});
+lathe([[.95,.09],[.92,.07],[.91,-.02]],{...black,ex:1.35});
+lathe([[.91,-.02],[.69,-.02]],{ex:1.75,type:2,rough:.4});
+lathe([[.69,-.02],[.68,.015],[.66,-.01]],{...alu,ex:1.75});
+lathe([[.66,-.01],[.655,-.09],[.625,-.1],[.62,-.13]],{...black,ex:2.1});
+const dome=[];for(let i=10;i>=0;i--){const r=.62*i/10;dome.push([r,-.13+.17*(1-(r/.62)**2)])}
+lathe(dome,{type:1,ex:2.75});
+lathe(dome,{type:1,ex:1.12});
+lathe(dome,{type:1,ex:.32});
+/* extra depth: strap rings, red dot, screws, front filter thread */
+for(const x of[-2.2,2.7])lathe([[.13,-.05],[.19,-.05],[.19,.05],[.13,.05],[.13,-.05]],alu,{axis:'y',at:[x,.9,-2.2],seg:48});
+lathe([[.13,0],[.13,.05],[0,.07]],{col:[.5,.015,.008],rough:.25,metal:.3},{at:[-1.55,.72,-1.76],seg:48});
+for(const [x,y] of[[-1.8,-.95],[-1.8,.7],[2.35,-.95]])lathe([[.06,0],[.06,.03],[0,.04]],alu,{at:[x,y,-1.77],seg:24});
+for(const z of[.035,.06])lathe([[.955,z],[.975,z+.012],[.955,z+.024]],black,{ex:1.35});
+/* ---------- ring lettering ---------- */
+const tc=document.createElement('canvas');tc.width=tc.height=1024;const t=tc.getContext('2d');
+function arc(str,mid,flip){t.save();t.translate(512,512);t.font=(str.startsWith('SHOT')?'700 54px Antonio,':'500 46px ')+'Inter,Arial';t.fillStyle='#d8d4cc';t.textAlign='center';t.textBaseline='middle';
+ const R=451,w=[...str].map(c=>t.measureText(c).width+7),tot=w.reduce((a,b)=>a+b)/R;let a=-tot/2;
+ [...str].forEach((c,i)=>{const h=w[i]/R/2;a+=h;t.save();t.rotate(flip?mid-a:mid+a);t.translate(0,-R);if(flip)t.rotate(Math.PI);t.fillText(c,0,0);t.restore();a+=h});t.restore()}
+const tex=gl.createTexture();
+function paint(){t.fillStyle='#0c0c0d';t.fillRect(0,0,1024,1024);arc('50mm 1:1.8',0,false);arc('SHOTBYSHAMMAS',Math.PI,true);
+ gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);gl.generateMipmap(gl.TEXTURE_2D)}
+paint();document.fonts&&Promise.all([document.fonts.load('700 54px Antonio'),document.fonts.ready]).then(paint,paint);
+/* ---------- shaders ---------- */
+const vs=`attribute vec3 p,n;uniform mat4 M,P;uniform vec2 S;uniform float dz;varying vec3 W,N,O;
+void main(){vec4 w=M*vec4(p+vec3(0.,0.,dz),1.);W=w.xyz;N=mat3(M)*n;O=p;vec4 c=P*w;c.xy+=S*c.w;gl_Position=c;}`;
+const fs=`precision highp float;varying vec3 W,N,O;uniform vec3 col,eye;uniform float rough,metal,type,ap,time;uniform sampler2D tx;
+float strip(vec3 r,vec3 d,float s){return smoothstep(1.-s,1.,dot(r,normalize(d)));}
+vec3 env(vec3 r,float g){float s=.04+g*.3;
+ return vec3(.012)+vec3(1.,.97,.93)*strip(r,vec3(-.9,.55,.3),s)*1.1+vec3(.8,.85,1.)*strip(r,vec3(1.,.35,-.25),s)*1.3
+ +vec3(1.)*strip(r,vec3(0.,1.,-.15),s*2.)*.75+vec3(1.,.85,.65)*strip(r,vec3(-.35,-.8,.5),s)*.3+vec3(.09)*smoothstep(-.1,.9,r.y);}
+float ring(float x,float c,float w){return smoothstep(w,0.,abs(x-c));}
+void main(){vec3 n=normalize(N),v=normalize(-W);if(dot(n,v)<0.)n=-n;vec3 r=reflect(-v,n);
+ float fr=pow(1.-max(dot(n,v),0.),4.);vec3 c;
+ if(type>.5&&type<1.5){ // glass: layered interior seen with parallax
+  vec3 d=normalize(O-eye);vec2 s=d.xy/max(-d.z,.3);
+  float q=length(O.xy);c=vec3(.004,.004,.006);
+  for(int i=1;i<7;i++){float f=float(i);vec2 u=O.xy+s*f*.09;float l=length(u),R=.6-f*.065;
+   c+=vec3(.11,.085,.065)*ring(l,R,.009)*(.35+.65*max(0.,dot(normalize(u+1e-4),vec2(-.5,-.85))));
+   c+=vec3(.16,.08,.03)*ring(l,R-.025,.045)*pow(max(0.,dot(normalize(u+1e-4),vec2(-.35,-.94))),5.);}
+  vec2 u=O.xy+s*.3;float a=atan(u.y,u.x)+ap*1.8+time*.05,seg=6.2831853/8.,h=cos(mod(a,seg)-seg*.5)*length(u);
+  float open=.07+ap*.3,blade=smoothstep(open,open+.008,h)*smoothstep(.47,.44,length(u));
+  float edge=ring(mod(a+length(u)*2.4,seg),seg*.5,.06);
+  c=mix(c,vec3(.022,.02,.022)+edge*vec3(.07,.055,.04)+vec3(.05,.03,.015)*max(0.,u.x+u.y),blade*.8);
+  c+=vec3(1.,.62,.28)*ring(h,open,.012)*.35*smoothstep(-.2,.3,-u.y-u.x*.3);
+  vec2 g=O.xy+s*.55;
+  c+=vec3(1.,.66,.3)*(exp(-dot(g-vec2(-.04,-.09),g-vec2(-.04,-.09))*1800.)+exp(-dot(g-vec2(.03,.03),g-vec2(.03,.03))*5000.));
+  vec2 k=(O.xy-vec2(.2,.27)+s*.06)*vec2(1.,1.9);k=mat2(.8,.6,-.6,.8)*k;
+  c+=vec3(.75,.48,.34)*exp(-dot(k,k)*40.)*.55;
+  vec2 m=O.xy-vec2(-.24,-.22);c+=vec3(.1,.28,.3)*exp(-dot(m,m)*30.)*.4;
+  c+=vec3(.22,.1,.3)*ring(q,.44,.16)*max(0.,dot(O.xy,vec2(-.8,1.3)))*.5;
+  c+=env(r,0.)*(.12+fr);
+ }else{
+  vec3 base=col;if(type>1.5)base=texture2D(tx,vec2(.5+O.x/1.82,.5-O.y/1.82)).rgb;
+  float grain=fract(sin(dot(floor(O*90.),vec3(12.9,78.2,37.7)))*43758.5);
+  if(rough>.6&&rough<.9)n=normalize(n+(grain-.5)*.12);
+  float key=max(dot(n,normalize(vec3(-.7,.6,.45))),0.),rim=max(dot(n,normalize(vec3(.8,.5,-.4))),0.),top=max(n.y,0.);
+  c=base*(.35+key*1.3+rim*1.6+top*.8);
+  if(type>1.5)c=base*(.55+key*.6);
+  c+=env(reflect(-v,n),rough)*mix(vec3(.07),base*4.,metal)*(1.-rough*.7)*1.5;
+  c+=vec3(.55,.6,.7)*fr*.12*(1.-rough*.5);
+ }
+ c=c/(1.+c*.18);gl_FragColor=vec4(pow(c,vec3(.4545*1.6))*1.0,1.);}`;
+const sh=(y,s)=>{const o=gl.createShader(y);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,fs));
+gl.bindAttribLocation(pg,0,'p');gl.bindAttribLocation(pg,1,'n');gl.linkProgram(pg);gl.useProgram(pg);gl.enable(gl.DEPTH_TEST);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);
+const U={};for(const k of['M','P','S','col','eye','rough','metal','type','ap','time','dz','ex'])U[k]=gl.getUniformLocation(pg,k);
+/* ---------- choreography ---------- */
+// keyframe: centre x, centre y, lens radius, yaw, pitch, aperture, visibility
+function keys(W,H){
+ if(W<=700){const r=W*.64;return[[.5,.47,r,0,0,.6,1,0],[.24,.25,W*.16,1.2,.2,.8,1,1],[.5,.5,r*.45,-.65,.12,.2,.22,0],[.5,.24,r*.42,0,0,.9,.16,0]]}
+ if(W<=1100){const r=Math.min(H*.2,W*.14);return[[.66,.52,r,.3,.08,.55,1,0],[.17,.52,r*.6,1.25,.2,.8,1,1],[.78,.5,r,-.6,.14,.2,.6,0],[.5,.27,r*.7,0,0,1,.16,0]]}
+ const r=Math.min(H*.36,W*.19);return[[.56,.5,r,.16,.04,.55,1,0],[.2,.52,r*.44,1.22,.22,.8,1,1],[.74,.52,r*.62,-.55,.12,.2,1,0],[.5,.25,r*.45,0,0,1,.16,0]]}
+let mx=0,my=0,sx=0,sy=0,cur=null,last=0,dx=0,dy=0,spin=0,grab=null;
+const hero=$('#home');
+hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))grab={x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(!grab)return;spin=(e.clientX-grab.x)*.008;dx+=spin;dy=Math.max(-.7,Math.min(.7,dy+(e.clientY-grab.y)*.005));grab={x:e.clientX,y:e.clientY}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>grab=null);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function progress(){const ids=['home','videos','photos','contact'].map(i=>$('#'+i).offsetTop),y=scrollY;let i=0;while(i<3&&y>=ids[i+1])i++;
+ return i>=3?3:i+Math.max(0,Math.min(1,(y-ids[i])/(ids[i+1]-ids[i])))}
+function frame(ms){const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio,2);
+ if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d);cur=null}
+ const dt=Math.min(.05,(ms-last)/1000);last=ms;const ease=k=>1-Math.exp(-k*dt);
+ if(!grab){spin*=Math.exp(-4*dt);dx+=spin;dx-=dx*ease(.8);dy-=dy*ease(1)}
+ const p=progress(),i=Math.min(2,Math.floor(p));let f=p-i;f=f*f*(3-2*f);
+ const K=keys(W,H),goal=K[i].map((a,j)=>a+(K[i+1][j]-a)*f);
+ cur=cur&&!still?cur.map((a,j)=>a+(goal[j]-a)*ease(6)):goal;sx+=(mx-sx)*ease(4);sy+=(my-sy)*ease(4);
+ const time=still?0:ms/1000,[cx,cy,rad,yw,pt,ap,vis,ex]=cur,intro=still?1:1-Math.pow(1-Math.min(1,ms/1800),3);
+ const yaw=yw+dx+sx*.55+Math.sin(time*.45)*.04+(1-intro)*-.9,pitch=pt+.06+dy+sy*.35+Math.sin(time*.6)*.015;
+ const fl=H/2/Math.tan(.32),dist=fl/rad*(1+(1-intro)*.6);
+ const a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),s=Math.sin(pitch);
+ const M=[a,s*b,-c*b,0, 0,c,s,0, b,-s*a,c*a,0, 0,0,-dist,1];
+ const fy=1/Math.tan(.32),n=.1,far=200;
+ const P=[fy/(W/H),0,0,0,0,fy,0,0,0,0,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0];
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniformMatrix4fv(U.M,false,M);gl.uniformMatrix4fv(U.P,false,P);gl.uniform2f(U.S,cx*2-1,1-cy*2);
+ // camera position in model space, for the glass parallax
+ gl.uniform3f(U.eye,M[2]*dist,M[6]*dist,M[10]*dist);
+ gl.uniform1f(U.ap,ap+Math.sin(time*.8)*.06);gl.uniform1f(U.time,time);
+ for(const m of meshes){gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.q);gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);
+  gl.uniform3fv(U.col,m.col);gl.uniform1f(U.rough,m.rough);gl.uniform1f(U.metal,m.metal);gl.uniform1f(U.type,m.type);gl.uniform1f(U.dz,m.ex*ex);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+ cv.style.opacity=vis;
+ $('#shade').style.opacity=p>2.5?0:1;$('#shade').style.transform=Math.round(p)===1&&W>700?'scaleX(-1)':'';$('#stage').style.setProperty('--gx',cx*100+'%');
+ const k=Math.round(p)+1;$('#num').textContent='0'+k;$('#bar i').style.width=k*25+'%';
+ requestAnimationFrame(frame)}
+if(gl)requestAnimationFrame(frame);
+/* ---------- premium touches ---------- */
+if('IntersectionObserver'in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('main section:not(#home) :is(.kick,h2,.panel>p,.vgrid,.pgrid,.btn)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)})}
+setTimeout(()=>$('#load').classList.add('done'),900);
+/* ---------- menu + showreel ---------- */
+const menu=$('#menu'),mb=$('#menuBtn'),tog=o=>{menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
+mb.onclick=()=>tog(!menu.classList.contains('open'));menu.onclick=e=>{if(e.target.tagName==='A')tog(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
+const dlg=$('#dlg'),view=$('#view');
+const tints=['#b97c49','#56788f','#8b5677','#77855a','#9a5a48','#5d6390'];
+let data={instagram:'shotbyshammas',reels:[],photos:[]},auto=[];
+const code=u=>(u.match(/\/(?:reel|reels|p)\/([\w-]+)/)||[])[1];
+function open(item){view.textContent='';
+ if(item.src){const el=document.createElement('img');el.src=item.src;el.alt=item.title;view.append(el)}
+ else view.textContent=item.title+' will appear here once the file is added.';
+ $('#cap').textContent=item.title;dlg.showModal()}
+function card(item,i,src){
+ const b=document.createElement(item.url?'a':'button');b.className='card';
+ if(item.url){b.href=item.url;b.target='_blank';b.rel='noopener';b.setAttribute('aria-label',item.title+' on Instagram')}else b.onclick=()=>open(item);
+ b.style.background=`linear-gradient(160deg,${tints[i%6]},#1c1416 60%,#0b0a0b)`;b.style.setProperty('--r',((i%5)-2)*3+'deg');
+ if(src){const m=document.createElement('img');m.src=src;m.alt='';m.loading='lazy';m.onerror=()=>m.remove();b.append(m)}
+ const t=document.createElement('span');t.textContent=item.title;b.append(t);return b}
+function render(){
+ const known=new Set(data.reels.map(r=>code(r.url)));
+ const reels=[...auto.filter(r=>!known.has(code(r.url))),...data.reels.map(r=>({...r,cover:r.cover||(auto.find(a=>code(a.url)===code(r.url))||{}).cover}))];
+ const photos=data.photos.length?data.photos:[1,2,3,4,5,6].map(n=>({title:'Portrait 0'+n,src:''}));
+ $('#vgrid').replaceChildren(...reels.map((r,i)=>card(r,i,r.cover)));
+ $('#pgrid').replaceChildren(...photos.map((p,i)=>card(p,i,p.src)));
+ $('#insta').href=`https://www.instagram.com/${data.instagram}/`;$('#insta span').textContent='@'+data.instagram}
+async function shrink(file,max){const img=await createImageBitmap(file),k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+ c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+function studio(){
+ $('#studio').hidden=false;
+ const list=()=>$('#covers').replaceChildren(...data.reels.map(r=>{const li=document.createElement('li'),l=document.createElement('label'),f=document.createElement('input');
+  f.type='file';f.accept='image/*';f.hidden=true;f.onchange=async()=>{if(!f.files[0])return;r.cover=await shrink(f.files[0],900);render();list()};
+  l.className='btn';l.append(r.cover?'Change cover':'Add cover',f);li.append(r.title,l);return li}));
+ $('#addReel').onsubmit=e=>{e.preventDefault();const url=$('#reelUrl').value.trim();
+  if(!code(url)||data.reels.some(r=>code(r.url)===code(url)))return alert('That is not a new Instagram reel link.');
+  data.reels.push({title:'Reel '+String(data.reels.length+1).padStart(2,'0'),url,cover:''});e.target.reset();render();list()};
+ $('#addPhoto').onchange=async e=>{for(const f of e.target.files)data.photos.push({title:f.name.replace(/\.\w+$/,''),src:await shrink(f,1600)});e.target.value='';render()};
+ $('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='content.json';a.click()};
+ list()}
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(j=>data={...data,...j}).catch(()=>{}).then(()=>{render();
+ if(new URLSearchParams(location.search).has('studio'))studio();
+ fetch('api/reels').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.reels.length){auto=j.reels;render()}}).catch(()=>{})});
+$('#close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>view.textContent='');
+</script>
 </body>
 </html>
