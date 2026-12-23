@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>shotbyshammas — video editor and photographer</title>
+<meta name="description" content="Reels, portraits and edits by Shammas.">
+<link rel="icon" href="assets/face.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" aria-label="shotbyshammas, back to top">
+    <span class="face"><img src="assets/face.jpg" alt="" width="54" height="54"></span>
+    <span class="word">shotby<b>Shammas</b></span>
+  </a>
+  <nav aria-label="Main"><a href="#videos">Videos</a><a href="#photos">Photos</a><a href="#contact">Say hi</a></nav>
+</header>
+
+<main>
+<section id="home">
+  <div class="stage">
+  <h1><span>SHAMMAS</span></h1>
+  <canvas id="cam" role="img" aria-label="3D camera. Drag to turn it."></canvas>
+  <div class="hero-foot">
+    <p>I cut videos and shoot faces.<br>Drag the camera. Scroll to take the lens apart.</p>
+    <button id="snap" class="pill">Take a shot</button>
+  </div>
+  </div>
+  <div id="flash"></div>
+</section>
+
+<section id="videos">
+  <div class="pin">
+    <div class="bar"><h2>The timeline</h2><output id="tc">00:00:00:00</output></div>
+    <div class="track" id="track"></div>
+    <div class="ruler" id="ruler"><i id="head"></i></div>
+  </div>
+</section>
+
+<section id="photos">
+  <div class="bar"><h2>The light table</h2><button id="shuffle" class="pill">Toss them again</button></div>
+  <p class="lead">Drag the prints around. Tap one to hold it up.</p>
+  <div id="table"></div>
+</section>
+
+<section id="contact">
+  <div class="poster"><img src="assets/dp.jpg" alt="Shammas taking a selfie in front of his name" width="1000" height="1000" loading="lazy"></div>
+  <div class="brief">
+    <h2>Got something worth filming?</h2>
+    <p>Pick what you need. The message writes itself.</p>
+    <fieldset id="what"><legend>I need</legend>
+      <label><input type="checkbox" value="a reel edit"><span>Reel edit</span></label>
+      <label><input type="checkbox" value="an event video"><span>Event video</span></label>
+      <label><input type="checkbox" value="portraits"><span>Portraits</span></label>
+      <label><input type="checkbox" value="motion graphics"><span>Motion graphics</span></label>
+    </fieldset>
+    <label class="field">My name<input id="who" autocomplete="name"></label>
+    <label class="field">About the project<textarea id="about" rows="3" placeholder="Date, place, the vibe you want"></textarea></label>
+    <a class="channel" id="mail"><b>Email</b><span></span></a>
+    <a class="channel" id="insta" target="_blank" rel="noopener"><b>Instagram</b><span></span></a>
+  </div>
+  <footer>© 2026 shotbyshammas</footer>
+</section>
+</main>
+
+<dialog id="view" aria-label="Photo"><img alt=""><p></p><form method="dialog"><button class="pill">Close</button></form></dialog>
+
+<aside id="studio" hidden aria-label="Studio">
+  <h3>Studio</h3>
+  <p>Changes show here right away. To publish, download <code>content.json</code> and replace the one in the repo.</p>
+  <form id="addReel"><input id="reelUrl" type="url" required placeholder="Paste an Instagram reel link"><button class="pill">Add reel</button></form>
+  <ul id="covers"></ul>
+  <label class="pill">Add photos<input id="addPhoto" type="file" accept="image/*" multiple hidden></label>
+  <button id="save" class="pill solid">Download content.json</button>
+</aside>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="camera.js"></script>
+</body>
+</html>
