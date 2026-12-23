@@ -2,11 +2,41 @@
   "instagram": "shotbyshammas",
   "email": "shaammmaaass@gmail.com",
   "reels": [
-    { "title": "Reel 01", "url": "https://www.instagram.com/reel/DgaNoYjyFIo/", "cover": "" },
-    { "title": "Reel 02", "url": "https://www.instagram.com/reel/Dgfbc41xDIr/", "cover": "" },
-    { "title": "Reel 03", "url": "https://www.instagram.com/reel/Dgfa_FePDyp/", "cover": "" },
-    { "title": "Reel 04", "url": "https://www.instagram.com/reel/DgpTS99v2mZ/", "cover": "" },
-    { "title": "Reel 05", "url": "https://www.instagram.com/reel/Dg98tATs2dB/", "cover": "" }
+    {
+      "title": "Reel 01",
+      "url": "https://www.instagram.com/reel/DgaNoYjyFIo/",
+      "cover": ""
+    },
+    {
+      "title": "Reel 02",
+      "url": "https://www.instagram.com/reel/Dgfbc41xDIr/",
+      "cover": ""
+    },
+    {
+      "title": "Reel 03",
+      "url": "https://www.instagram.com/reel/Dgfa_FePDyp/",
+      "cover": ""
+    },
+    {
+      "title": "Reel 04",
+      "url": "https://www.instagram.com/reel/DgpTS99v2mZ/",
+      "cover": ""
+    },
+    {
+      "title": "Reel 05",
+      "url": "https://www.instagram.com/reel/Dg98tATs2dB/",
+      "cover": ""
+    }
   ],
-  "photos": []
+  "photos": [],
+  "heroKicker": "VIDEO • PORTRAITS • PHOTOGRAPHY",
+  "heroLine1": "Stories in motion.",
+  "heroLine2": "Faces in light.",
+  "videosTitle": "Moments that",
+  "videosAccent": "move.",
+  "photosTitle": "Faces,",
+  "photosAccent": "framed.",
+  "contactTitle": "Let's create",
+  "contactAccent": "together.",
+  "contactText": "Video edits, reels and portraits. Tell me the date, the place and the mood you want."
 }

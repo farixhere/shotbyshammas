@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self'">
+<title>shotbyshammas admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{background:#070708;color:#f4f2ee;font:15px/1.6 Inter,system-ui,sans-serif;padding:0 16px 110px}
+main{max-width:720px;margin:auto}
+[hidden]{display:none!important}
+h1{font:500 30px Georgia,serif;padding:24px 0 8px}
+h2{font:500 22px Georgia,serif;color:#d9bd92;margin:34px 0 10px}
+p{color:#a6a29b}a{color:#d9bd92}
+input,textarea{width:100%;font:inherit;color:inherit;background:#111013;border:1px solid #fff3;border-radius:8px;padding:10px}
+label.field{display:block;margin-top:12px;font-size:13px;color:#a6a29b}
+button,.btn{display:inline-block;font:600 13px Inter,system-ui,sans-serif;color:inherit;background:none;border:1px solid #fff8;border-radius:99px;padding:9px 16px;cursor:pointer;min-height:40px}
+.fill{background:#eee4d6;border-color:#eee4d6;color:#111}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid #d9bd92;outline-offset:2px}
+ul{list-style:none}
+li{display:flex;gap:12px;padding:14px 0;border-top:1px solid #fff2}
+li img,li .none{width:84px;height:105px;object-fit:cover;border-radius:8px;flex:none;background:#151417}
+li .none{display:grid;place-items:center;font-size:11px;color:#a6a29b}
+.meta{flex:1;min-width:0;display:grid;gap:8px}
+.meta a{font-size:12px;overflow-wrap:anywhere}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.add{display:flex;gap:8px;margin-bottom:8px}.add button{flex:none}
+footer{position:fixed;inset:auto 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:#0d0d0f;border-top:1px solid #d9bd92}
+#status{font-size:13px;flex:1}#status.bad{color:#ff8a70}
+ol{margin:10px 0 0 20px;color:#a6a29b}
+</style>
+</head>
+<body>
+<main>
+<h1>Admin</h1>
+<form id="login">
+  <p>Enter your publishing key. Make it once:</p>
+  <ol>
+    <li style="display:list-item;border:0;padding:0">Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new fine-grained token page</a>.</li>
+    <li style="display:list-item;border:0;padding:0">Under Repository access, choose only <b>shotbyshammas</b>.</li>
+    <li style="display:list-item;border:0;padding:0">Under Repository permissions, set <b>Contents</b> to Read and write.</li>
+    <li style="display:list-item;border:0;padding:0">Generate it and paste it here. Never share it.</li>
+  </ol>
+  <label class="field">Publishing key<input id="key" type="password" required autocomplete="off"></label>
+  <label class="field"><input id="remember" type="checkbox" style="width:auto"> Remember on this device (only on your own phone or computer)</label>
+  <p style="margin-top:12px"><button class="fill">Open admin</button></p>
+</form>
+
+<div id="editor" hidden>
+  <h2>Reels</h2>
+  <form id="addReel" class="add"><input id="reelUrl" type="url" required placeholder="Paste an Instagram reel link" aria-label="Instagram reel link"><button>Add reel</button></form>
+  <ul id="reels"></ul>
+
+  <h2>Photos</h2>
+  <label class="btn">Add photos<input id="addPhoto" type="file" accept="image/*" multiple hidden></label>
+  <ul id="photos"></ul>
+
+  <h2>Contact</h2>
+  <label class="field">Email<input data-key="email" type="email"></label>
+  <label class="field">Instagram username<input data-key="instagram"></label>
+  <label class="field">Heading<input data-key="contactTitle"></label>
+  <label class="field">Heading, gold word<input data-key="contactAccent"></label>
+  <label class="field">Text<textarea data-key="contactText" rows="3"></textarea></label>
+
+  <h2>Home and section text</h2>
+  <label class="field">Small line above the name<input data-key="heroKicker"></label>
+  <label class="field">Line under the name<input data-key="heroLine1"></label>
+  <label class="field">Second line<input data-key="heroLine2"></label>
+  <label class="field">Videos heading<input data-key="videosTitle"></label>
+  <label class="field">Videos heading, gold word<input data-key="videosAccent"></label>
+  <label class="field">Photos heading<input data-key="photosTitle"></label>
+  <label class="field">Photos heading, gold word<input data-key="photosAccent"></label>
+  <p style="margin-top:24px"><button id="out" type="button">Sign out</button></p>
+</div>
+</main>
+<footer><span id="status" role="status">Signed out</span><a class="btn" href="./" target="_blank">View site</a><button id="publish" class="fill" type="button">Publish</button></footer>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

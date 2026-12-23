@@ -172,9 +172,6 @@ h1.name small{display:block;font-size:.34em;letter-spacing:0;color:var(--gold);l
 #contact h2{font-size:clamp(34px,3.6vw,56px)}
 @media (max-width:700px){h1.name,#home h1.name{font:700 clamp(58px,19vw,96px)/.95 var(--name)}#contact{flex-direction:column;gap:26px}.me{width:min(290px,76vw)}.logo span{font-size:15px}}
 </style>
-<aside id="studio" hidden aria-label="Studio"><p>Studio. Changes publish only after you replace content.json in the repo.</p>
-<form id="addReel"><input id="reelUrl" type="url" required placeholder="Instagram reel link"><button class="btn">Add reel</button></form><ul id="covers"></ul>
-<label class="btn">Add photos<input id="addPhoto" type="file" accept="image/*" multiple hidden></label> <button class="btn fill" id="save">Download content.json</button></aside>
 <dialog id="dlg" aria-label="Viewer"><div id="view"></div><div><span id="cap"></span><button id="close">Close ✕</button></div></dialog>
 
 <style>
@@ -194,9 +191,6 @@ h1.name small{display:block;font-size:.34em;letter-spacing:0;color:var(--gold);l
 .reach a{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:18px 4px;border-bottom:1px solid #fff2;transition:padding .3s,color .3s}
 .reach a:hover{padding-inline:16px;color:var(--gold)}
 .reach b{font:500 26px var(--serif)}.reach span{font-size:13px;overflow-wrap:anywhere}
-#studio{position:fixed;right:12px;bottom:12px;z-index:10;width:min(340px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#0d0d0f;border:1px solid var(--gold);border-radius:14px;padding:16px;font-size:13px}
-#studio[hidden]{display:none}#studio input[type=url]{width:100%;margin:10px 0 8px;padding:8px;font:inherit;color:inherit;background:none;border:1px solid #fff4;border-radius:8px}
-#studio ul{list-style:none;margin:10px 0}#studio li{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 @media (max-width:700px){.vgrid .card{flex-basis:46%}.pgrid .card{flex-basis:42%}}
 </style>
 <script>
@@ -371,28 +365,24 @@ function card(item,i,src){
  b.style.background=`linear-gradient(160deg,${tints[i%6]},#1c1416 60%,#0b0a0b)`;b.style.setProperty('--r',((i%5)-2)*3+'deg');
  if(src){const m=document.createElement('img');m.src=src;m.alt='';m.loading='lazy';m.onerror=()=>m.remove();b.append(m)}
  const t=document.createElement('span');t.textContent=item.title;b.append(t);return b}
+function applyText(){
+ const set=(q,t)=>{if(t!==undefined)$(q).textContent=t};
+ set('#home .kick',data.heroKicker);
+ if(data.heroLine1!==undefined)$('#home .sub').replaceChildren(data.heroLine1+' ',Object.assign(document.createElement('br'),{className:'mb'}),data.heroLine2||'');
+ for(const [q,t,a] of[['#videos h2','videosTitle','videosAccent'],['#photos h2','photosTitle','photosAccent'],['#contact h2','contactTitle','contactAccent']])
+  if(data[t]!==undefined)$(q).replaceChildren(data[t]+' ',Object.assign(document.createElement('em'),{textContent:data[a]||''}));
+ set('#contact .lead',data.contactText);
+ if(data.email){const m=$('.reach a[href^="mailto:"]');m.href='mailto:'+data.email+'?subject=Project%20enquiry';m.querySelector('span').textContent=data.email}
+}
 function render(){
  const known=new Set(data.reels.map(r=>code(r.url)));
  const reels=[...auto.filter(r=>!known.has(code(r.url))),...data.reels.map(r=>({...r,cover:r.cover||(auto.find(a=>code(a.url)===code(r.url))||{}).cover}))];
  const photos=data.photos.length?data.photos:[1,2,3,4,5,6].map(n=>({title:'Portrait 0'+n,src:''}));
  $('#vgrid').replaceChildren(...reels.map((r,i)=>card(r,i,r.cover)));
  $('#pgrid').replaceChildren(...photos.map((p,i)=>card(p,i,p.src)));
+ applyText();
  $('#insta').href=`https://www.instagram.com/${data.instagram}/`;$('#insta span').textContent='@'+data.instagram}
-async function shrink(file,max){const img=await createImageBitmap(file),k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
- c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
-function studio(){
- $('#studio').hidden=false;
- const list=()=>$('#covers').replaceChildren(...data.reels.map(r=>{const li=document.createElement('li'),l=document.createElement('label'),f=document.createElement('input');
-  f.type='file';f.accept='image/*';f.hidden=true;f.onchange=async()=>{if(!f.files[0])return;r.cover=await shrink(f.files[0],900);render();list()};
-  l.className='btn';l.append(r.cover?'Change cover':'Add cover',f);li.append(r.title,l);return li}));
- $('#addReel').onsubmit=e=>{e.preventDefault();const url=$('#reelUrl').value.trim();
-  if(!code(url)||data.reels.some(r=>code(r.url)===code(url)))return alert('That is not a new Instagram reel link.');
-  data.reels.push({title:'Reel '+String(data.reels.length+1).padStart(2,'0'),url,cover:''});e.target.reset();render();list()};
- $('#addPhoto').onchange=async e=>{for(const f of e.target.files)data.photos.push({title:f.name.replace(/\.\w+$/,''),src:await shrink(f,1600)});e.target.value='';render()};
- $('#save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='content.json';a.click()};
- list()}
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(j=>data={...data,...j}).catch(()=>{}).then(()=>{render();
- if(new URLSearchParams(location.search).has('studio'))studio();
  fetch('api/reels').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.reels.length){auto=j.reels;render()}}).catch(()=>{})});
 $('#close').onclick=()=>dlg.close();dlg.addEventListener('close',()=>view.textContent='');
 </script>
